@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Shopping Budget Optimizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>🛍️ Smart Shopping Budget Optimizer</h1>
+        <p>Shop smarter. Save money. Make better decisions.</p>
+    </header>
+
+    <main>
+
+        <section class="intro">
+            <h2>About the Project</h2>
+            <p>
+                Shopping with a limited budget can be difficult.
+                People often struggle to decide which products
+                they should purchase without exceeding their budget.
+            </p>
+            <p>
+                This application uses four different algorithms
+                to select products and maximize their total value
+                within the available shopping budget.
+            </p>
+            <p>
+                This is the 0/1 knapsack problem: each product can be selected once
+                or left behind. The result helps shoppers compare a quick
+                value-per-price strategy with methods that search for the best
+                possible basket. Product value is a user-defined measure of
+                usefulness or priority.
+            </p>
+        </section>
+
+        <section class="input-section">
+            <h2>Enter Your Shopping Details</h2>
+
+            <label for="budget">Your Budget (₹)</label>
+            <input type="number" id="budget" placeholder="Enter your budget" min="1" max="10000" step="1">
+
+            <h3>Add Products</h3>
+
+            <div class="product-inputs">
+                <input type="text" id="productName" placeholder="Product name" aria-label="Product name" maxlength="60">
+                <input type="number" id="productPrice" placeholder="Price (₹)" aria-label="Price in rupees" min="1" max="10000" step="1">
+                <input type="number" id="productValue" placeholder="Product value" aria-label="Product value" min="1" max="1000000" step="1">
+                <button type="button" id="addProduct">Add Product</button>
+            </div>
+
+            <p class="hint">Use whole numbers. Product value is its usefulness or priority (1–1,000,000). Add up to 20 uniquely named products.</p>
+
+            <div id="message" role="status" aria-live="polite"></div>
+
+            <div id="productList">
+                <h3>Product List</h3>
+                <p>No products added yet.</p>
+            </div>
+
+            <button id="solveButton">Compare All Algorithms</button>
+        </section>
+
+        <section class="results-section">
+            <h2>Algorithm Explorer</h2>
+            <p>Select an algorithm to see how it solves your shopping problem.</p>
+
+            <div class="algorithm-buttons">
+                <button class="algorithm-btn" data-algorithm="brute">
+                    Brute Force
+                </button>
+
+                <button class="algorithm-btn" data-algorithm="greedy">
+                    Greedy
+                </button>
+
+                <button class="algorithm-btn" data-algorithm="dp">
+                    Dynamic Programming
+                </button>
+
+                <button class="algorithm-btn" data-algorithm="backtracking">
+                    Backtracking
+                </button>
+            </div>
+
+            <p class="hint">Brute force, dynamic programming and backtracking find an optimal basket; greedy is faster but may not be optimal.</p>
+            <div id="comparison"></div>
+            <div id="result" aria-live="polite">
+                <p>Enter your budget and products, then click Compare All Algorithms.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Smart Shopping Budget Optimizer | Algorithm Explorer Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
